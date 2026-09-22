@@ -24,11 +24,11 @@
  * http://wiki.civicrm.org/confluence/display/CRMDOC/Hook+Reference
  *
  */
-return array(
-  0 => array(
+return [
+  0 => [
     'name' => 'Btcpay',
     'entity' => 'payment_processor_type',
-    'params' => array(
+    'params' => [
       'version' => 3,
       'title' => 'Btcpay',
       'name' => 'btcpay',
@@ -41,7 +41,7 @@ return array(
       'url_site_test_default' => 'https://testnet.demo.btcpayserver.org/',
       'is_recur' => 0,
       'billing_mode' => 1,
-    ),
-  )
-);
+    ],
+  ]
+];
 

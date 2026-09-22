@@ -38,10 +38,10 @@ trait CRM_Core_Payment_BtcpayTrait {
     if (empty($emailAddress) && !empty($contactId)) {
       // Try and retrieve an email address from Contact ID
       try {
-        $emailAddress = civicrm_api3('Email', 'getvalue', array(
+        $emailAddress = civicrm_api3('Email', 'getvalue', [
           'contact_id' => $contactId,
           'return' => ['email'],
-        ));
+        ]);
       }
       catch (CRM_Core_Exception $e) {
         return NULL;
@@ -144,10 +144,10 @@ trait CRM_Core_Payment_BtcpayTrait {
 
     // Create a Payment Instrument
     // See if we already have this type
-    $paymentInstrument = civicrm_api3('OptionValue', 'get', array(
+    $paymentInstrument = civicrm_api3('OptionValue', 'get', [
       'option_group_id' => "payment_instrument",
       'name' => $params['name'],
-    ));
+    ]);
     if (empty($paymentInstrument['count'])) {
       // Otherwise create it
       try {
